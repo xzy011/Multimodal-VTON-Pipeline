@@ -1,0 +1,26 @@
+# 忽略运行时生成的动态文件
+search_results.json
+
+# 忽略庞大的 ComfyUI 运行环境与模型
+ComfyUI/
+
+# 忽略本地的大型数据库（如果你想在 GitHub 展示，可以挑两三张图放到 docs/images 里，不要传整个库）
+fabric_db/*
+!fabric_db/.gitkeep
+!fabric_db/README.md
+
+# 忽略 Python 缓存
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# Model weights
+*.ckpt
+*.safetensors
+*.bin
+
+# 忽略私人照片、Mask 文件或参考服装图片
+inputs/*
+!inputs/.gitkeep
+!inputs/README.md

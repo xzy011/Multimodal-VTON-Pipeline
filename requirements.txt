@@ -1,0 +1,35 @@
+# ==========================================
+# Multimodal VTON Pipeline - Environment 
+# 硬件约束: RTX 3060 (6GB VRAM) + WSL2
+# ==========================================
+
+# 指定 PyTorch cu118 的官方下载源
+--extra-index-url https://download.pytorch.org/whl/cu118
+
+# 1. 核心算力栈 (严格锁定以保障 6GB 显存下的运行稳定性)
+torch==2.1.0+cu118
+torchvision==0.16.0+cu118
+torchaudio==2.1.0+cu118
+xformers==0.0.22.post7
+
+# 2. 版本治理与冲突规避 (Infra 核心亮点)
+numpy<2.0.0               # 致命修复：防止 NumPy 2.x 导致旧版 PyTorch ABI 崩溃
+transformers<4.40.0       # 兼容 ComfyUI v0.7.0 与底层依赖
+
+# 3. 视觉与图像工程 (MaskMaker 依赖)
+opencv-python>=4.8.0      # 用于形态学闭运算与 GrabCut 算法
+Pillow>=9.5.0             # 图像基础处理
+
+# 4. 多模态意图检索 (CLIP 依赖)
+ftfy
+regex
+tqdm
+git+https://github.com/openai/CLIP.git
+
+# 5. 自动化驱动与 API 调度
+requests>=2.31.0          # 用于 Python 跨进程驱动 ComfyUI HTTP API
+
+# 6. HITL 人工决策层 (Jupyter UI 依赖)
+notebook>=7.0.0
+ipywidgets>=8.1.0         # 用于构建跨平台异步单选框 UI
+matplotlib>=3.7.0         # 用于前端布料图像渲染
